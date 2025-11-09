@@ -1,0 +1,26 @@
+doctype html
+html
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width,initial-scale=1')
+    title Express TP2
+    // Tailwind via CDN (quick) - for production use a proper build
+    script(src='https://cdn.tailwindcss.com')
+    link(rel='stylesheet' href='/style.css')
+  body(class='bg-gray-100 min-h-screen')
+    header(class='bg-white shadow')
+      .max-w-4xl.mx-auto.px-4.py-4.flex.justify-between.items-center
+        a(href='/').text-xl.font-bold.text-blue-600 Express TP2
+        if user
+          nav
+            span.text-sm.text-gray-700 mr-4 Welcome #{user.username}
+            a(href='/books' class='text-sm text-blue-600 mr-4') Books
+            a(href='/logout' class='text-sm text-red-600') Logout
+        else
+          nav
+            a(href='/login' class='text-sm text-blue-600 mr-4') Login
+            a(href='/register' class='text-sm text-blue-600') Register
+    main.max-w-4xl.mx-auto.px-4.py-8
+      block content
+    footer.text-center.text-sm.text-gray-500.mt-8.mb-8
+      | Built for TP2 — minimal demo

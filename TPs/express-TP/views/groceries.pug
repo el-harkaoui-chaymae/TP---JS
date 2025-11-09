@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  h2.text-2xl.font-bold.mb-4 Groceries
+  form(action='/groceries' method='POST' class='bg-white p-6 rounded shadow mb-6')
+    div.mb-4
+      label(for='name') Name
+      input#name(type='text' name='name' required class='w-full border px-3 py-2 rounded')
+    div.mb-4
+      label(for='quantity') Quantity
+      input#quantity(type='number' name='quantity' value='1' min='1' class='w-24 border px-3 py-2 rounded')
+    button(type='submit' class='bg-blue-600 text-white px-4 py-2 rounded') Add grocery
+  if groceries && groceries.length
+    ul
+      each g in groceries
+        li.bg-white.p-3.rounded.mb-2
+          strong= g.name
+          |  — qty: #{g.quantity}
+  else
+    p.text-gray-600 No groceries yet.

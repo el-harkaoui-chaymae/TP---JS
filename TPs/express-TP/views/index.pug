@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  h1.text-3xl.font-bold.mb-4 Welcome to Express TP2
+  p.mb-4 This demo includes registration, login using Passport, and a protected books page.
+  if !user
+    a(href='/register' class='bg-blue-600 text-white px-4 py-2 rounded') Register
+    a(href='/login' class='ml-4 text-blue-600') Login
+  else
+    a(href='/books' class='bg-green-600 text-white px-4 py-2 rounded') View Books

@@ -1,0 +1,1 @@
+This is an example text file used for demonstrating res.sendFile() and res.download() in the Express TP2 exercises.

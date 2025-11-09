@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Battle Game</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(to bottom right, #ffcb05, #3b4cca);
+      color: #222;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #2b2b2b;
+    }
+    #game {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #3b4cca;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2a37a3;
+    }
+    .hp-bar {
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      margin: 5px 0;
+      position: relative;
+    }
+    .hp-fill {
+      background: #4caf50;
+      height: 100%;
+      border-radius: 10px;
+      width: 100%;
+      transition: width 0.3s;
+    }
+    #log {
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 10px;
+      height: 200px;
+      overflow-y: auto;
+      text-align: left;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ Pokémon Mini Battle ⚔️</h1>
+
+  <div id="game">
+    <div id="setup">
+      <p>Enter your Pokémon name (e.g. pikachu, bulbasaur, squirtle):</p>
+      <input type="text" id="playerPokemon" placeholder="Your Pokémon name">
+      <button onclick="startGame()">Start Battle</button>
+    </div>
+
+    <div id="battle" style="display:none;">
+      <h3 id="status"></h3>
+
+      <div>
+        <strong id="playerName"></strong> (You)
+        <div class="hp-bar"><div id="playerHP" class="hp-fill"></div></div>
+      </div>
+
+      <div>
+        <strong id="botName"></strong> (Bot)
+        <div class="hp-bar"><div id="botHP" class="hp-fill"></div></div>
+      </div>
+
+      <h4>Your Moves</h4>
+      <div id="moves"></div>
+
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

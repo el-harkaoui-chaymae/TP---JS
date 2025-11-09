@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h2.text-2xl.font-bold.mb-4 First Template Example
+  p.mb-4 This shows a simple Pug form and how templates are rendered.
+  form(action='/' method='POST' class='bg-white p-6 rounded shadow')
+    div.mb-4
+      label(for='say') Say:
+      input#say(type='text' name='say' value='Hi' class='w-full border px-3 py-2 rounded')
+    div.mb-4
+      label(for='to') To:
+      input#to(type='text' name='to' value='Express forms' class='w-full border px-3 py-2 rounded')
+    button(type='submit' class='bg-blue-600 text-white px-4 py-2 rounded') Send

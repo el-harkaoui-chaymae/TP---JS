@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  h2.text-2xl.font-bold.mb-4 Books
+  ul.grid.grid-cols-1.gap-4
+    each book in books
+      li.bg-white.p-4.rounded.shadow
+        h3.text-lg.font-semibold= book.title
+        p.text-sm.text-gray-600= book.author
+  a(href='/' class='inline-block mt-6 text-sm text-gray-700') Back
